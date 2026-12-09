@@ -21,12 +21,12 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 public class VSetBlockCommand {
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register(
-                (dispatcher, registryAccess) -> dispatcher.register(
+                (dispatcher, _) -> dispatcher.register(
                         literal(format("%ssetblock", COMMAND_PREFIX))
                                 .then(
                                         argument("pos", CBlockPosArgument.blockPos())
                                                 .then(
-                                                        argument("block", CBlockStateArgument.blockState(registryAccess))
+                                                        argument("block", CBlockStateArgument.blockState())
                                                                 .executes(VSetBlockCommand::setBlock)
         ))));
     }

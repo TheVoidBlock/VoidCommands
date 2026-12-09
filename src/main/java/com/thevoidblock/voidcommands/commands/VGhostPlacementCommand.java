@@ -4,7 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.thevoidblock.voidcommands.TempConfig;
 import com.thevoidblock.voidcommands.VoidCommands;
-import dev.xpple.clientarguments.arguments.CEnumArgument;
+import dev.xpple.clientarguments.arguments.CStringRepresentableArgument;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -23,14 +23,14 @@ public class VGhostPlacementCommand {
         ClientCommandRegistrationCallback.EVENT.register(
                 (dispatcher, _) -> dispatcher.register(
                         literal(format("%sghostplacement", COMMAND_PREFIX))
-                                .then(argument("toggle", CEnumArgument.enumArg(BooleanToggles.class))
+                                .then(argument("toggle", CStringRepresentableArgument.enumArg(BooleanToggles.class))
                                         .executes(VGhostPlacementCommand::ghostPlacementToggle)
         )));
     }
 
     private static int ghostPlacementToggle(CommandContext<FabricClientCommandSource> context) {
 
-        BooleanToggles toggle = CEnumArgument.getEnum(context, "toggle");
+        BooleanToggles toggle = CStringRepresentableArgument.getStringRepresentable(context, "toggle");
         switch (toggle) {
             case BooleanToggles.ON -> TempConfig.ghostPlacement = true;
             case BooleanToggles.OFF -> TempConfig.ghostPlacement = false;

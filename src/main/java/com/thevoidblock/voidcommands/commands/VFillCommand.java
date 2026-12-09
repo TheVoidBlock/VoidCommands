@@ -29,11 +29,11 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 public class VFillCommand {
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register(
-                (dispatcher, registryAccess) -> dispatcher.register(
+                (dispatcher, _) -> dispatcher.register(
                         literal(format("%sfill", COMMAND_PREFIX)).then(
                                 argument("pos1", CBlockPosArgument.blockPos()).then(
                                     argument("pos2", CBlockPosArgument.blockPos()).then(
-                                            argument("blockState", CBlockStateArgument.blockState(registryAccess)).executes(
+                                            argument("blockState", CBlockStateArgument.blockState()).executes(
                                                     context -> execute(context, FillModes.NORMAL, null)
                                             ).then(
                                                     literal("hollow").executes(
@@ -49,7 +49,7 @@ public class VFillCommand {
                                                     )
                                             ).then(
                                                     literal("replace").then(
-                                                            argument("replace", CBlockPredicateArgument.blockPredicate(registryAccess)).executes(
+                                                            argument("replace", CBlockPredicateArgument.blockPredicate()).executes(
                                                                     context -> execute(context, FillModes.REPLACE, CBlockPredicateArgument.getBlockPredicate(context, "replace"))
                                                             )
                                                     )

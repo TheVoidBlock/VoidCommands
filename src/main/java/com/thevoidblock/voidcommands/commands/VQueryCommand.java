@@ -40,7 +40,7 @@ public class VQueryCommand {
 
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register(
-                (dispatcher, buildContext) -> dispatcher.register(
+                (dispatcher, _) -> dispatcher.register(
                         literal(format("%squery", COMMAND_PREFIX)).then(
                                 literal(ENTITY_QUERY_NAME).then(
                                         argument("entities", CEntityArgument.entities()).executes(
@@ -56,7 +56,7 @@ public class VQueryCommand {
                                 )
                         ).then(
                                 literal(BLOCK_QUERY_NAME).then(
-                                        argument("blocks", CResourceArgument.resource(buildContext, Registries.BLOCK)).executes(
+                                        argument("blocks", CResourceArgument.resource(Registries.BLOCK)).executes(
                                                 context -> executeBlocks(
                                                         context,
                                                         CResourceArgument.getResource(context, "blocks", Registries.BLOCK),

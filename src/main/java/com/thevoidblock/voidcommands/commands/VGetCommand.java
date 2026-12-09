@@ -21,10 +21,10 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 public class VGetCommand {
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register(
-                (dispatcher, registryAccess) -> dispatcher.register(
+                (dispatcher, _) -> dispatcher.register(
                         literal(format("%sget", COMMAND_PREFIX))
                                 .then(
-                                        argument("item", CItemArgument.itemStack(registryAccess))
+                                        argument("item", CItemArgument.itemStack())
                                                 .executes(VGetCommand::getItem)
 
                                         .then(

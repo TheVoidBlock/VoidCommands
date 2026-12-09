@@ -35,9 +35,9 @@ public class VSummonCommand {
 
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register(
-                (dispatcher, buildContext) -> dispatcher.register(
+                (dispatcher, _) -> dispatcher.register(
                         literal(format("%ssummon", COMMAND_PREFIX)).then(argument(
-                                "entity", CResourceArgument.resource(buildContext, Registries.ENTITY_TYPE)
+                                "entity", CResourceArgument.resource(Registries.ENTITY_TYPE)
                         ).suggests(CSuggestionProviders.SUMMONABLE_ENTITIES).executes(
                             context -> execute(context, context.getSource().getPosition(), new CompoundTag())
 
